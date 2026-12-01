@@ -1,10 +1,11 @@
 import { useNavigate, useParams } from 'react-router-dom';
+import { Button, Card, Result, Tag, Typography } from 'antd';
+import { ArrowLeftOutlined, UserOutlined } from '@ant-design/icons';
 import { getBlogId } from '../services/blog.api';
 import { Layout } from '../../../shared/components/Layout';
-import { Loading } from '../../../shared/components/Loading';
-import { Button } from '../../../shared/components/Button';
+import { LoadingSkeleton } from '../../../shared/components/LoadingSkeleton';
 import { useGetData } from '../../../shared/hooks/useGetData';
-import { NotFoundPage } from '../../notfound';
+import styles from './BlogDetail.module.css';
 
 export const BlogDetail = () => {
   // useParams — URL-dəki dinamik hissəni (/meqale/:blogId) oxuyur
@@ -13,10 +14,16 @@ export const BlogDetail = () => {
 
   const { data: blog, loading, error } = useGetData(() => getBlogId(blogId));
 
+  const backButton = (
+    <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/meqale')}>
+      Bloglara qayıt
+    </Button>
+  );
+
   if (loading) {
     return (
       <Layout title="Blog detail">
-        <Loading loading />
+        <LoadingSkeleton rows={6} />
       </Layout>
     );
   }
@@ -24,21 +31,35 @@ export const BlogDetail = () => {
   if (error || !blog?.id) {
     return (
       <Layout title="Blog detail">
-        <NotFoundPage />
+        <Result
+          status="404"
+          title="404"
+          subTitle="Axtardığınız blog tapılmadı."
+          extra={backButton}
+        />
       </Layout>
     );
   }
 
   return (
-    <Layout title="Blog detail">
-      <Button variant="outline" onClick={() => navigate('/meqale')}>
-        ← Bloglara qayıt
-      </Button>
+    <Layout title="Blog detail" extra={backButton}>
+      <Card className={styles.card}>
+        <div className={styles.meta}>
+          <Tag color="purple">#{blog.id}</Tag>
+          {blog.userId && (
+            <Tag icon={<UserOutlined />}>Müəllif #{blog.userId}</Tag>
+          )}
+        </div>
 
-      <article>
-        <h1>{blog.title}</h1>
-        <p>{blog.body}</p>
-      </article>
+        <Typography>
+          <Typography.Title level={2} className={styles.title}>
+            {blog.title}
+          </Typography.Title>
+          <Typography.Paragraph className={styles.body}>
+            {blog.body}
+          </Typography.Paragraph>
+        </Typography>
+      </Card>
     </Layout>
   );
 };

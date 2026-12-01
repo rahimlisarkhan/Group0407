@@ -1,66 +1,103 @@
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Button, Layout as AntLayout, Menu, Switch, Typography } from 'antd';
 import {
-  FiArrowLeft,
-  FiFeather,
-  FiFileText,
-  FiHome,
-  FiSettings,
-} from 'react-icons/fi';
-import { cls } from '../../utils/cls';
+  ArrowLeftOutlined,
+  FileTextOutlined,
+  HomeOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
+  MoonOutlined,
+  SettingOutlined,
+  SunOutlined,
+} from '@ant-design/icons';
+import { FiFeather } from 'react-icons/fi';
+import { useGlobalStore } from '../../store/global/useGlobalStore';
 import styles from './Layout.module.css';
 
-const menu = [
-  { to: '/', label: 'Home', icon: FiHome },
-  { to: '/meqale', label: 'Bloglar', icon: FiFileText },
-  { to: '/setting', label: 'Settings', icon: FiSettings },
+const { Sider, Header, Content } = AntLayout;
+
+// Menu item-larının key-i route path-dır — klik olanda həmin path-a keçirik
+const menuItems = [
+  { key: '/', label: 'Home', icon: <HomeOutlined /> },
+  { key: '/meqale', label: 'Bloglar', icon: <FileTextOutlined /> },
+  { key: '/setting', label: 'Settings', icon: <SettingOutlined /> },
 ];
 
-// Standart panel: solda navbar, sağda yuxarıda header, altında main (children)
-// small — navbar dar olur, yalnız iconlar görünür
-export const Layout = ({ title, small = false, children }) => {
+// URL-ə görə aktiv menyunu tap (/meqale/5 → /meqale)
+const getSelectedKey = (pathname) => {
+  const found = menuItems.find(
+    ({ key }) => key !== '/' && pathname.startsWith(key),
+  );
+
+  return found ? found.key : '/';
+};
+
+// Standart panel: solda Sider (menu), sağda yuxarıda Header, altında Content (children)
+// small — səhifənin öz yan menyusu var (məs. Settings), sol menu həmişə dar qalır
+export const Layout = ({ title, small = false, extra, children }) => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { theme, toggleTheme, menuCollapsed, toggleMenu } = useGlobalStore();
 
-  // const { pathname } = useLocation();
-
-  // const isCalendarPage = pathname == '/calendar';
+  // menuCollapsed global store-dadır — səhifə dəyişəndə sıfırlanmır
+  const collapsed = small || menuCollapsed;
 
   return (
-    <div className={styles.layout}>
-      <aside className={cls(styles.sidebar, small && styles.small)}>
-        <span className={styles.logo} onClick={() => navigate('/')}>
-          <FiFeather className={styles.icon} />
-          {!small && 'BlogApp'}
-        </span>
+    <AntLayout className={styles.layout}>
+      <Sider
+        width={220}
+        collapsedWidth={72}
+        collapsed={collapsed}
+        trigger={null}
+        className={styles.sider}>
+        <div className={styles.logo} onClick={() => navigate('/')}>
+          <FiFeather className={styles.logoIcon} />
+          {!collapsed && 'BlogApp'}
+        </div>
 
-        {/* {isCalendarPage && <CalendarComponent/>} */}
+        {/* Sider collapsed olanda Menu özü inlineCollapsed rejiminə keçir */}
+        <Menu
+          theme="dark"
+          mode="inline"
+          selectedKeys={[getSelectedKey(pathname)]}
+          items={menuItems}
+          onClick={({ key }) => navigate(key)}
+          className={styles.menu}
+        />
+      </Sider>
 
-        <nav className={styles.nav}>
-          {menu.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              title={small ? label : undefined}
-              className={({ isActive }) =>
-                cls(styles.link, isActive && styles.active)
-              }>
-              <Icon className={styles.icon} />
-              {!small && <span>{label}</span>}
-            </NavLink>
-          ))}
-        </nav>
-      </aside>
+      <AntLayout>
+        <Header className={styles.header}>
+          <div className={styles.headerLeft}>
+            {!small && (
+              <Button
+                type="text"
+                aria-label={collapsed ? 'Menyunu aç' : 'Menyunu sıx'}
+                icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+                onClick={toggleMenu}
+              />
+            )}
+            <Button icon={<ArrowLeftOutlined />} onClick={() => navigate(-1)}>
+              Geri
+            </Button>
+            <Typography.Title level={4} className={styles.title}>
+              {title}
+            </Typography.Title>
+          </div>
 
-      <div className={styles.content}>
-        <header className={styles.header}>
-          <button className={styles.back} onClick={() => navigate(-1)}>
-            <FiArrowLeft /> Geri
-          </button>
-          <h2 className={styles.title}>{title}</h2>
-        </header>
+          <div className={styles.headerRight}>
+            {extra}
+            <Switch
+              checked={theme === 'dark'}
+              onChange={toggleTheme}
+              checkedChildren={<MoonOutlined />}
+              unCheckedChildren={<SunOutlined />}
+            />
+          </div>
+        </Header>
 
-        <main className={styles.main}>{children}</main>
-      </div>
-    </div>
+        <Content className={styles.main}>{children}</Content>
+      </AntLayout>
+    </AntLayout>
   );
 };

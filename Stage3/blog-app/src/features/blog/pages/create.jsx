@@ -1,52 +1,48 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useFormik } from 'formik';
+import { Alert, App, Button, Card, Form, Input, Space } from 'antd';
+import { SendOutlined } from '@ant-design/icons';
 import { crtBlogId } from '../services/blog.api';
 import { Layout } from '../../../shared/components/Layout';
-import { Input } from '../../../shared/components/Input';
-import { Textarea } from '../../../shared/components/Textarea';
-import { Button } from '../../../shared/components/Button';
-import { ErrorMessage } from '../../../shared/components/ErrorMessage';
-import { SuccessMessage } from '../../../shared/components/SuccessMessage';
 import styles from './BlogCreate.module.css';
 
-const initialValues = {
-  title: '',
-  body: '',
-};
+// rules — antd Form validasiyası (formik-dəki validate funksiyasının əvəzi)
+const titleRules = [
+  { required: true, whitespace: true, message: 'Başlıq mütləqdir' },
+  { min: 3, message: 'Başlıq ən az 3 simvol olmalıdır' },
+];
 
-// validate — errors obyekti qaytarır, boşdursa form valid sayılır
-const validate = (values) => {
-  const errors = {};
-
-  if (!values.title.trim()) {
-    errors.title = 'Başlıq mütləqdir';
-  } else if (values.title.trim().length < 3) {
-    errors.title = 'Başlıq ən az 3 simvol olmalıdır';
-  }
-
-  if (!values.body.trim()) {
-    errors.body = 'Mətn mütləqdir';
-  } else if (values.body.trim().length < 10) {
-    errors.body = 'Mətn ən az 10 simvol olmalıdır';
-  }
-
-  return errors;
-};
+const bodyRules = [
+  { required: true, whitespace: true, message: 'Mətn mütləqdir' },
+  { min: 10, message: 'Mətn ən az 10 simvol olmalıdır' },
+];
 
 export const BlogCreate = () => {
   const navigate = useNavigate();
+  // App.useApp — tema ilə uyğun message göstərmək üçün
+  const { message } = App.useApp();
+  const [form] = Form.useForm();
+
   const [submitError, setSubmitError] = useState('');
-  const [successMsg, setSuccessMsg] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
 
-  const onSubmit = async (values) => {
+  // onFinish — yalnız bütün rules keçəndə çağırılır
+  const onFinish = async (values) => {
     setSubmitError('');
+    setSubmitting(true);
 
-    const response = await crtBlogId(values);
+    const response = await crtBlogId({
+      title: values.title.trim(),
+      body: values.body.trim(),
+    });
+
+    setSubmitting(false);
 
     if (response.result) {
       // Əvvəl info göstər, 1.5 saniyə sonra geri qayıt
-      setSuccessMsg('Blog uğurla yaradıldı!');
+      setDone(true);
+      message.success('Blog uğurla yaradıldı!');
       setTimeout(() => navigate(-1), 1500);
       return;
     }
@@ -54,60 +50,50 @@ export const BlogCreate = () => {
     setSubmitError('Blog yaradılarkən xəta baş verdi');
   };
 
-  const formik = useFormik({
-    initialValues,
-    validate,
-    onSubmit,
-  });
-
-  const {
-    values,
-    errors,
-    touched,
-    handleChange,
-    handleBlur,
-    handleSubmit,
-    isSubmitting,
-  } = formik;
-
   return (
     <Layout title="Blog yarat">
-      <div className={styles.form}>
-        <Input
-          label="Başlıq"
-          name="title"
-          placeholder="Blogun başlığı"
-          value={values.title}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={touched.title && errors.title}
-        />
+      <Card className={styles.card}>
+        <Form
+          form={form}
+          layout="vertical"
+          onFinish={onFinish}
+          initialValues={{ title: '', body: '' }}
+          disabled={done}>
+          <Form.Item label="Başlıq" name="title" rules={titleRules}>
+            <Input placeholder="Blogun başlığı" />
+          </Form.Item>
 
-        <Textarea
-          label="Mətn"
-          name="body"
-          placeholder="Blogun mətni"
-          value={values.body}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={touched.body && errors.body}
-        />
+          <Form.Item label="Mətn" name="body" rules={bodyRules}>
+            <Input.TextArea
+              placeholder="Blogun mətni"
+              autoSize={{ minRows: 5, maxRows: 12 }}
+              showCount
+            />
+          </Form.Item>
 
-        <ErrorMessage message={submitError} />
-        <SuccessMessage message={successMsg} />
+          {submitError && (
+            <Alert
+              type="error"
+              showIcon
+              title={submitError}
+              className={styles.alert}
+            />
+          )}
 
-        <div className={styles.actions}>
-          <Button variant="outline" onClick={() => navigate(-1)}>
-            Ləğv et
-          </Button>
-          {/* form tag yoxdur — submit-i birbaşa handleSubmit ilə çağırırıq */}
-          <Button
-            onClick={handleSubmit}
-            disabled={isSubmitting || !!successMsg}>
-            {isSubmitting ? 'Göndərilir...' : 'Yarat'}
-          </Button>
-        </div>
-      </div>
+          <Form.Item className={styles.actions}>
+            <Space>
+              <Button onClick={() => navigate(-1)}>Ləğv et</Button>
+              <Button
+                type="primary"
+                htmlType="submit"
+                icon={<SendOutlined />}
+                loading={submitting}>
+                Yarat
+              </Button>
+            </Space>
+          </Form.Item>
+        </Form>
+      </Card>
     </Layout>
   );
 };

@@ -24,6 +24,10 @@ export const GlobalStoreProvider = ({ children }) => {
   const [theme, setTheme] = useState(
     () => localStorage.getItem('theme') || 'light',
   );
+  // Sol menu sıxılıb ya yox — refresh-dən sonra da qalsın deyə localStorage-da
+  const [menuCollapsed, setMenuCollapsed] = useState(
+    () => localStorage.getItem('menuCollapsed') === 'true',
+  );
 
   // Blog actions
 
@@ -53,6 +57,13 @@ export const GlobalStoreProvider = ({ children }) => {
     localStorage.setItem('theme', newTheme);
   };
 
+  const toggleMenu = () => {
+    const newValue = !menuCollapsed;
+
+    setMenuCollapsed(newValue);
+    localStorage.setItem('menuCollapsed', newValue);
+  };
+
   const value = {
     // auth
     user,
@@ -80,6 +91,8 @@ export const GlobalStoreProvider = ({ children }) => {
     setError,
     theme,
     toggleTheme,
+    menuCollapsed,
+    toggleMenu,
   };
 
   return (

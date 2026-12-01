@@ -1,15 +1,12 @@
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 600px;
-  padding: 24px;
-  border-radius: 10px;
-  background: #fff;
+.card {
+  max-width: 640px;
+}
+
+.alert {
+  margin-bottom: 16px;
 }
 
 .actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+  margin-bottom: 0 !important;
+  text-align: right;
 }

@@ -1,58 +1,50 @@
-// import { useState } from 'react';
-import styles from './BlogCard.module.css';
-import { useHandleBoolean } from '../../../../shared/hooks/useHandleBoolean';
 import { memo } from 'react';
-// import { useMemo } from 'react';
+import { Button, Card, Tag, Typography } from 'antd';
+import {
+  EyeInvisibleOutlined,
+  EyeOutlined,
+  ReadOutlined,
+} from '@ant-design/icons';
+import { useHandleBoolean } from '../../../../shared/hooks/useHandleBoolean';
+import styles from './BlogCard.module.css';
 
+// memo — props dəyişməyibsə kart yenidən render olunmur
 export const BlogCard = memo(({ id, title, body, onReadMore }) => {
-  const { show, handleOpen, handleClose, handleToggle } = useHandleBoolean();
-
-  // const a = useMemo(() => {
-  //   const result = 14 + id;
-
-  //   return result;
-  // }, []);
-
-  console.log('BlogCard render olur...');
-
-  // const [show, setShow] = useState(false);
-
-  // const handleOpen = () => {
-  //   setShow(true);
-  // };
-
-  // const handleClose = () => {
-  //   setShow(false);
-  // };
-
-  // const handleToggle = () => {
-  //   setShow((prev) => !prev);
-  // };
+  const { show, handleToggle } = useHandleBoolean();
 
   return (
-    <article className={styles.card}>
-      <span className={styles.badge}>#{id}</span>
-      <h3 className={styles.title}>{title}</h3>
-
-      {show && <p className={styles.body}>{body}</p>}
-
-      <div className={styles.actions}>
-        <button className={styles.button} onClick={onReadMore}>
+    <Card
+      hoverable
+      className={styles.card}
+      title={<Tag color="purple">#{id}</Tag>}
+      actions={[
+        <Button
+          key="read"
+          type="link"
+          icon={<ReadOutlined />}
+          onClick={onReadMore}>
           Read more
-        </button>
-        {/* <button className={styles.button} onClick={handleOpen} disabled={show}>
-          Open
-        </button>
-        <button
-          className={styles.button}
-          onClick={handleClose}
-          disabled={!show}>
-          Close
-        </button> */}
-        <button className={styles.button} onClick={handleToggle}>
+        </Button>,
+        <Button
+          key="toggle"
+          type="text"
+          icon={show ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+          onClick={handleToggle}>
           {show ? 'Hide' : 'Show'}
-        </button>
-      </div>
-    </article>
+        </Button>,
+      ]}>
+      <Typography.Title level={5} className={styles.title}>
+        {title}
+      </Typography.Title>
+
+      {show && (
+        <Typography.Paragraph
+          type="secondary"
+          ellipsis={{ rows: 3 }}
+          className={styles.body}>
+          {body}
+        </Typography.Paragraph>
+      )}
+    </Card>
   );
 });

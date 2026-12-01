@@ -1,105 +1,76 @@
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Alert, Button, Col, Empty, Input, Row, Spin, Tag } from 'antd';
+import { PlusOutlined } from '@ant-design/icons';
 import { getBlogs } from '../services/blog.api';
 import { BlogCard } from '../components/BlogCard';
-import { ContainerList } from '../../../shared/components/ContainerList';
-import { ErrorMessage } from '../../../shared/components/ErrorMessage';
-import { Loading } from '../../../shared/components/Loading';
-import { Button } from '../../../shared/components/Button';
-import { useHandleBoolean } from '../../../shared/hooks/useHandleBoolean';
-import { useGetData } from '../../../shared/hooks/useGetData';
-import styles from './BlogsPage.module.css';
 import { Layout } from '../../../shared/components/Layout';
+import { useGetData } from '../../../shared/hooks/useGetData';
 import { useGlobalStore } from '../../../shared/store/global/useGlobalStore';
-import { useEffect } from 'react';
+import styles from './BlogsPage.module.css';
 
 export const BlogsPage = () => {
-  // const [blogs, setBlogs] = useState([]);
-  // const [error, setError] = useState('');
-  // const [loading, setLoading] = useState(false);
-
-  const { toggleTheme, theme, setBlogs } = useGlobalStore();
-
-  const isDark = theme === 'dark';
-
   const navigate = useNavigate();
+  const { setBlogs } = useGlobalStore();
+  const [search, setSearch] = useState('');
 
   const { data, loading, error } = useGetData(getBlogs, {
     onSuccess: (blogData) => {
       setBlogs(blogData);
     },
   });
-  // const { data:products, loading:productLoading, errorProduct } = useGetData(getProducts);
-  const { show, handleOpen, handleClose, handleToggle } = useHandleBoolean();
 
-  // useEffect(() => {
-  //   setBlogs(data);
-  // }, [data]);
+  // useMemo — yalnız data və ya search dəyişəndə yenidən filter edir
+  const filteredBlogs = useMemo(() => {
+    const query = search.trim().toLowerCase();
 
-  // useEffect(() => {
-  //   async function getData() {
-  //     setLoading(true);
-  //     const response = await getBlogs();
+    if (!query) return data;
 
-  //     if (response.result) {
-  //       // success logic...
-  //       setBlogs(response.data);
-  //       setLoading(false);
-
-  //       return;
-  //     }
-
-  //     // error logic
-  //     setError('Xeta bas verdi');
-  //     setLoading(false);
-  //   }
-
-  //   getData();
-  // }, []);
+    return data.filter((blog) => blog.title.toLowerCase().includes(query));
+  }, [data, search]);
 
   return (
-    <Layout title="Blog">
-      <div
-        style={{
-          background: isDark ? '#1e1e1e' : '#ffffff',
-          color: isDark ? '#ffffff' : '#1e1e1e',
-          padding: 20,
-        }}>
-        <div className={styles.top}>
-          <h2>Blog List</h2>
-
-          <div>
-            <button onClick={toggleTheme}>
-              {isDark ? 'Light mode' : 'Dark mode'}
-            </button>
-            <Button onClick={() => navigate('/meqale/yarat')}>+ Create</Button>
-          </div>
-        </div>
-
-        <div>
-          <button onClick={handleOpen}>Məlumatı aç</button>
-          <button onClick={handleClose}>Məlumatı bağla</button>
-          <button onClick={handleToggle}>{show ? 'Gizlət' : 'Göstər'}</button>
-        </div>
-
-        {show && <p>Cəmi {data.length} blog tapıldı.</p>}
-
-        <Loading loading={loading} />
-        <ErrorMessage message={error} />
-
-        <ContainerList>
-          {data.map((blog) => (
-            <BlogCard
-              key={blog.id}
-              id={blog.id}
-              title={blog.title}
-              body={blog.body}
-              onReadMore={function () {
-                navigate(`/meqale/${blog.id}`);
-              }}
-            />
-          ))}
-        </ContainerList>
+    <Layout
+      title="Bloglar"
+      extra={
+        <Button
+          type="primary"
+          icon={<PlusOutlined />}
+          onClick={() => navigate('/meqale/yarat')}>
+          Create
+        </Button>
+      }>
+      <div className={styles.toolbar}>
+        <Input.Search
+          allowClear
+          placeholder="Başlığa görə axtar..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className={styles.search}
+        />
+        <Tag color="blue">Cəmi {filteredBlogs.length} blog</Tag>
       </div>
+
+      {error && <Alert type="error" showIcon title={error} />}
+
+      <Spin spinning={loading} description="Yüklənir...">
+        {!loading && filteredBlogs.length === 0 ? (
+          <Empty description="Blog tapılmadı" />
+        ) : (
+          <Row gutter={[16, 16]} className={styles.list}>
+            {filteredBlogs.map((blog) => (
+              <Col key={blog.id} xs={24} sm={12} lg={8} xl={6}>
+                <BlogCard
+                  id={blog.id}
+                  title={blog.title}
+                  body={blog.body}
+                  onReadMore={() => navigate(`/meqale/${blog.id}`)}
+                />
+              </Col>
+            ))}
+          </Row>
+        )}
+      </Spin>
     </Layout>
   );
 };

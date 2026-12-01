@@ -1,0 +1,17 @@
+.card {
+  max-width: 800px;
+}
+
+.meta {
+  margin-bottom: 12px;
+}
+
+.title {
+  text-transform: capitalize;
+}
+
+.body {
+  font-size: 16px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
