@@ -4,7 +4,7 @@ import { Button } from '../../../shared/components/Button';
 import { useGlobalStore } from '../../../shared/store/global/useGlobalStore';
 import styles from './Auth.module.css';
 
-export const LoginPage = () => {
+const LoginPage = () => {
   const navigate = useNavigate();
   const { login } = useGlobalStore();
 
@@ -62,3 +62,5 @@ export const LoginPage = () => {
     </div>
   );
 };
+
+export default LoginPage;

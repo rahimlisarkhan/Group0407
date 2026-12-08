@@ -8,15 +8,24 @@ import { Layout } from '../../../shared/components/Layout';
 import { useGetData } from '../../../shared/hooks/useGetData';
 import { useGlobalStore } from '../../../shared/store/global/useGlobalStore';
 import styles from './BlogsPage.module.css';
+import { useUserStore } from '../../../shared/store/user';
+import { useDispatch } from 'react-redux';
+import { initBlogs } from '../../../shared/redux/basket';
 
 export const BlogsPage = () => {
   const navigate = useNavigate();
-  const { setBlogs } = useGlobalStore();
+  const { setBlogs } = useGlobalStore(); // Context API from React
   const [search, setSearch] = useState('');
+
+  const { count } = useUserStore(); // Zustand
+
+  const dispatch = useDispatch(); // Redux
 
   const { data, loading, error } = useGetData(getBlogs, {
     onSuccess: (blogData) => {
       setBlogs(blogData);
+      // initBlogs(blogData)
+      // dispatch(initBlogs(blogData));
     },
   });
 
@@ -37,7 +46,7 @@ export const BlogsPage = () => {
           type="primary"
           icon={<PlusOutlined />}
           onClick={() => navigate('/meqale/yarat')}>
-          Create
+          Create :{count}
         </Button>
       }>
       <div className={styles.toolbar}>
