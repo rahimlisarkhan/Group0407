@@ -1,0 +1,69 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.imageWrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: 8px;
+  background: #f4f4f5;
+}
+
+.image {
+  object-fit: contain;
+  padding: 8px;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #18181b;
+}
+
+.meta {
+  font-size: 14px;
+  color: #71717a;
+}
+
+.discount {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.total {
+  font-size: 18px;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.oldTotal {
+  font-size: 13px;
+  color: #a1a1aa;
+  text-decoration: line-through;
+}

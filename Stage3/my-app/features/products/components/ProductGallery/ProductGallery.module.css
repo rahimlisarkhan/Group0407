@@ -1,0 +1,41 @@
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.main {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background: #f4f4f5;
+}
+
+.image {
+  object-fit: contain;
+  padding: 16px;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.thumb {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #f4f4f5;
+  cursor: pointer;
+}
+
+.thumb .image {
+  padding: 6px;
+}
+
+.active {
+  border-color: #4f46e5;
+}

@@ -1,0 +1,30 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  padding: 28px;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.icon {
+  font-size: 36px;
+}
+
+.title {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #18181b;
+}
+
+.text {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #71717a;
+}

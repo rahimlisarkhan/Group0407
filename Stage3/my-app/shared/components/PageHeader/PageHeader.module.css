@@ -1,0 +1,14 @@
+.header {
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.description {
+  color: #71717a;
+  margin-top: 4px;
+}

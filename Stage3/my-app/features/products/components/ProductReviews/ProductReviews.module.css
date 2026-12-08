@@ -1,0 +1,40 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #18181b;
+}
+
+.rating {
+  color: #ca8a04;
+  letter-spacing: 2px;
+}
+
+.comment {
+  color: #52525b;
+}
+
+.date {
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.empty {
+  color: #71717a;
+}

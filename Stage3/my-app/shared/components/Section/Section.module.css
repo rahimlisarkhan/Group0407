@@ -1,0 +1,37 @@
+.section {
+  width: 100%;
+  padding: 80px 24px;
+}
+
+.default {
+  background: #fff;
+}
+
+.muted {
+  background: #f4f4f5;
+}
+
+.dark {
+  background: #18181b;
+  color: #fafafa;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.description {
+  margin-top: 8px;
+  color: #71717a;
+}
