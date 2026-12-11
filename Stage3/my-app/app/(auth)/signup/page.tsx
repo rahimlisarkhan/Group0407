@@ -3,7 +3,10 @@ import AuthCard from "@/features/auth/components/AuthCard";
 import SignupForm from "@/features/auth/components/SignupForm";
 
 export const metadata: Metadata = {
-  title: "Sign up",
+  title: "Qeydiyyat",
+  description: "Pulsuz hesab yaradın və alış-verişə başlayın.",
+  alternates: { canonical: "/signup" },
+  robots: { index: false, follow: true },
 };
 
 export default function SignupPage() {

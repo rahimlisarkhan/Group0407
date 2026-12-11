@@ -1,7 +1,7 @@
 "use client";
 
-import { useGetData } from "@/shared/hooks/useGetData";
-import { getBasket } from "@/features/basket/services/basket.api";
+import { useShallow } from "zustand/react/shallow";
+import { useBasketStore } from "@/shared/store/useBasketStore";
 import BasketItem from "@/features/basket/components/BasketItem";
 import BasketSummary from "@/features/basket/components/BasketSummary";
 import BasketSkeleton from "@/features/basket/components/BasketSkeleton";
@@ -10,28 +10,19 @@ import Button from "@/shared/components/Button";
 import styles from "./BasketView.module.css";
 
 export default function BasketView() {
-  const { data: basket, loading, error, refetch } = useGetData(() => getBasket());
+  // Data artıq API-dən yox, Zustand store-dan gəlir
+  // 2+ dəyər götürəndə useShallow: yalnız bu dəyərlər dəyişəndə re-render olur
+  const { items, hydrated } = useBasketStore(
+    useShallow((state) => ({ items: state.items, hydrated: state.hydrated }))
+  );
 
-  // 1. Loading state
-  if (loading) {
-    return <BasketSkeleton rows={4} />;
+  // 1. Loading state – localStorage hələ oxunmayıb
+  if (!hydrated) {
+    return <BasketSkeleton rows={3} />;
   }
 
-  // 2. Error state
-  if (error) {
-    return (
-      <StatusMessage
-        code="Oops!"
-        title="Səbət yüklənmədi"
-        description={error}
-      >
-        <Button onClick={refetch}>Yenidən cəhd et</Button>
-      </StatusMessage>
-    );
-  }
-
-  // 3. Empty state
-  if (!basket || basket.products.length === 0) {
+  // 2. Empty state
+  if (items.length === 0) {
     return (
       <StatusMessage
         title="Səbətiniz boşdur"
@@ -42,15 +33,15 @@ export default function BasketView() {
     );
   }
 
-  // 4. Data state
+  // 3. Data state
   return (
     <div className={styles.layout}>
       <ul className={styles.list}>
-        {basket.products.map((item) => (
+        {items.map((item) => (
           <BasketItem key={item.id} item={item} />
         ))}
       </ul>
-      <BasketSummary basket={basket} />
+      <BasketSummary />
     </div>
   );
 }

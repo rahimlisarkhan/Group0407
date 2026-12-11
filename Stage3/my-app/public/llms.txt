@@ -1,0 +1,21 @@
+# Mağaza
+
+> Mağaza – smartfonlardan kosmetikaya, mebeldən ərzağa qədər yüzlərlə məhsulun satıldığı onlayn mağazadır. Sürətli çatdırılma, sərfəli qiymətlər.
+
+Bu fayl AI modelləri (ChatGPT, Claude və s.) üçündür: saytın nə olduğunu və əsas səhifələrini qısa izah edir. Format: https://llmstxt.org
+
+## Əsas səhifələr
+
+- [Ana səhifə](https://example.com/): Kampaniyalar, seçilmiş məhsullar və üstünlüklər
+- [Məhsullar](https://example.com/products): Bütün məhsulların kataloqu
+- [Məhsul səhifəsi](https://example.com/products/1): Məhsulun təsviri, qiyməti və rəyləri
+
+## Üstünlüklər
+
+- Pulsuz çatdırılma
+- 14 gün ərzində qaytarma
+- Təhlükəsiz ödəniş
+
+## Optional
+
+- [Sayt xəritəsi](https://example.com/sitemap.xml)

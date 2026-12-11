@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "@/shared/config/seo";
 import { notFound } from "next/navigation";
 import { getProducts } from "@/features/products/services/getProducts";
 import { getProductById } from "@/features/products/services/getProductById";
@@ -21,6 +22,16 @@ export async function generateMetadata({
   return {
     title: product ? product.title : "Məhsul tapılmadı",
     description: product?.description,
+    alternates: { canonical: `/products/${id}` },
+    openGraph: product
+      ? {
+          ...baseOpenGraph,
+          title: product.title,
+          description: product.description,
+          url: `/products/${id}`,
+          images: [product.thumbnail],
+        }
+      : undefined,
   };
 }
 

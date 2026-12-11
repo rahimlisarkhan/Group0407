@@ -1,13 +1,26 @@
-import type { Basket } from "@/features/basket/types";
+"use client";
+
+import { useShallow } from "zustand/react/shallow";
+import {
+  useBasketStore,
+  selectTotalQuantity,
+  selectTotalPrice,
+  selectOldTotalPrice,
+} from "@/shared/store/useBasketStore";
 import Button from "@/shared/components/Button";
 import styles from "./BasketSummary.module.css";
 
-type Props = {
-  basket: Basket;
-};
+export default function BasketSummary() {
+  const { totalQuantity, totalPrice, oldTotalPrice, clear } = useBasketStore(
+    useShallow((state) => ({
+      totalQuantity: selectTotalQuantity(state),
+      totalPrice: selectTotalPrice(state),
+      oldTotalPrice: selectOldTotalPrice(state),
+      clear: state.clear,
+    }))
+  );
 
-export default function BasketSummary({ basket }: Props) {
-  const discount = basket.total - basket.discountedTotal;
+  const discount = oldTotalPrice - totalPrice;
 
   return (
     <aside className={styles.summary}>
@@ -16,11 +29,11 @@ export default function BasketSummary({ basket }: Props) {
       <dl className={styles.rows}>
         <div className={styles.row}>
           <dt>Məhsul sayı</dt>
-          <dd>{basket.totalQuantity}</dd>
+          <dd>{totalQuantity}</dd>
         </div>
         <div className={styles.row}>
           <dt>Cəmi</dt>
-          <dd>${basket.total.toFixed(2)}</dd>
+          <dd>${oldTotalPrice.toFixed(2)}</dd>
         </div>
         <div className={`${styles.row} ${styles.discount}`}>
           <dt>Endirim</dt>
@@ -28,11 +41,14 @@ export default function BasketSummary({ basket }: Props) {
         </div>
         <div className={`${styles.row} ${styles.final}`}>
           <dt>Ödəniləcək</dt>
-          <dd>${basket.discountedTotal.toFixed(2)}</dd>
+          <dd>${totalPrice.toFixed(2)}</dd>
         </div>
       </dl>
 
       <Button fullWidth>Sifarişi tamamla</Button>
+      <Button fullWidth variant="secondary" onClick={clear}>
+        Səbəti təmizlə
+      </Button>
     </aside>
   );
 }

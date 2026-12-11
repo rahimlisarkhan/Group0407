@@ -5,6 +5,9 @@ import BasketView from "@/features/basket/components/BasketView";
 
 export const metadata: Metadata = {
   title: "Səbət",
+  description: "Səbətinizdəki məhsullar və sifariş məbləği.",
+  // Şəxsi səhifədir – axtarış nəticələrində görünməsin
+  robots: { index: false, follow: false },
 };
 
 // Səbət istifadəçiyə məxsusdur, SSR lazım deyil.

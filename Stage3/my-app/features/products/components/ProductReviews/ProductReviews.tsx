@@ -1,4 +1,5 @@
 import type { ProductReview } from "@/features/products/types";
+import { DateHelper } from "@/shared/helpers/date";
 import styles from "./ProductReviews.module.css";
 
 type Props = {
@@ -23,7 +24,7 @@ export default function ProductReviews({ reviews }: Props) {
           </div>
           <p className={styles.comment}>{review.comment}</p>
           <time className={styles.date} dateTime={review.date}>
-            {new Date(review.date).toLocaleDateString("az-AZ")}
+            {DateHelper.format(review.date)}
           </time>
         </li>
       ))}

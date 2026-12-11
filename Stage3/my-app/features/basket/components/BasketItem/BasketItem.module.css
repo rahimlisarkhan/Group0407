@@ -67,3 +67,45 @@
   color: #a1a1aa;
   text-decoration: line-through;
 }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.qtyButton {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qtyButton:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.qty {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.remove {
+  margin-left: 8px;
+  border: none;
+  background: none;
+  color: #ef4444;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.remove:hover {
+  text-decoration: underline;
+}

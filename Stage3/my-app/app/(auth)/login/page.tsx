@@ -3,7 +3,10 @@ import AuthCard from "@/features/auth/components/AuthCard";
 import LoginForm from "@/features/auth/components/LoginForm";
 
 export const metadata: Metadata = {
-  title: "Login",
+  title: "Daxil ol",
+  description: "Hesabınıza daxil olun və sifarişlərinizi izləyin.",
+  alternates: { canonical: "/login" },
+  robots: { index: false, follow: true },
 };
 
 export default function LoginPage() {

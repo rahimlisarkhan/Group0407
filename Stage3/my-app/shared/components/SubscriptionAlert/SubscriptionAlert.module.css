@@ -1,0 +1,25 @@
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.expired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.action {
+  font-weight: 700;
+  text-decoration: underline;
+}

@@ -1,6 +1,6 @@
 .summary {
   position: sticky;
-  top: 24px;
+  top: 88px; /* sticky header (64px) + boşluq */
   display: flex;
   flex-direction: column;
   gap: 20px;

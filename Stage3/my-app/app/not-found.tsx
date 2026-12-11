@@ -4,6 +4,8 @@ import Button from "@/shared/components/Button";
 
 export const metadata: Metadata = {
   title: "Səhifə tapılmadı",
+  description: "Axtardığınız səhifə mövcud deyil və ya silinib.",
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {

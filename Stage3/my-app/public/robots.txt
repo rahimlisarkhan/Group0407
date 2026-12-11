@@ -1,0 +1,21 @@
+# robots.txt – axtarış botlarına hansı səhifələri gəzə biləcəyini deyir
+# Domeni (https://example.com) öz real domeninlə əvəz et
+
+User-agent: *
+Allow: /
+
+# Şəxsi və texniki səhifələr indekslənməsin
+Disallow: /api/
+Disallow: /basket
+Disallow: /login
+Disallow: /signup
+Disallow: /profile
+
+# AI botları (istəsən bağlaya bilərsən: Allow → Disallow)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml

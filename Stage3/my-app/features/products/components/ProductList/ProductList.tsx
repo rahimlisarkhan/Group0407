@@ -1,6 +1,7 @@
 import { getProducts } from "@/features/products/services/getProducts";
 import ProductCard from "@/features/products/components/ProductCard";
 import styles from "./ProductList.module.css";
+// import { notFound } from "next/navigation";
 
 export default async function ProductList() {
   const { products } = await getProducts();
@@ -10,6 +11,7 @@ export default async function ProductList() {
 
 
   if (!products.length) {
+    // notFound()
     return <p className={styles.empty}>No products found.</p>;
   }
 

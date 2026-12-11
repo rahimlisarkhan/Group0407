@@ -2,6 +2,7 @@ import type { ProductDetail as ProductDetailType } from "@/features/products/typ
 import ProductGallery from "@/features/products/components/ProductGallery";
 import ProductReviews from "@/features/products/components/ProductReviews";
 import Button from "@/shared/components/Button";
+import AddToBasketButton from "@/shared/components/AddToBasketButton";
 import styles from "./ProductDetail.module.css";
 
 type Props = {
@@ -62,7 +63,7 @@ export default function ProductDetail({ product }: Props) {
           </div>
 
           <div className={styles.actions}>
-            <Button href="/basket">Səbətə əlavə et</Button>
+            <AddToBasketButton product={product} />
             <Button href="/products" variant="secondary">
               ← Bütün məhsullar
             </Button>
