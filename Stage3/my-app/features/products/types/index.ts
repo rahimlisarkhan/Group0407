@@ -34,3 +34,9 @@ export type ProductDetail = Product & {
   returnPolicy: string;
   reviews: ProductReview[];
 };
+
+export type ProductCategory = {
+  slug: string;
+  name: string;
+  url: string;
+};

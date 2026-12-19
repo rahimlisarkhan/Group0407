@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProductsPage() {
+export default function ProductsPage({ searchParams }: PageProps<"/products">) {
   return (
     <Container>
       <PageHeader
@@ -26,7 +26,7 @@ export default function ProductsPage() {
         description="Next.js Server Component ilə məhsulların siyahısı"
       />
 
-      <ProductList />
+      <ProductList searchParams={searchParams} />
     </Container>
   );
 }
