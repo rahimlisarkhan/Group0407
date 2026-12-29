@@ -1,15 +1,23 @@
 {
   "permissions": {
-    "allow": [
-      "Bash(git commit *)",
-      "Bash(git push *)",
-      "Bash(node object.js)"
-    ],
-    "deny": [
-      "Edit(**/.env)",
-      "Edit(**/.env.*)",
-      "Write(**/.env)",
-      "Write(**/.env.*)"
+    "allow": ["Bash(git commit *)", "Bash(git push *)", "Bash(node object.js)"],
+    "deny": ["Edit(**/.env)", "Edit(**/.env.*)", "Write(**/.env)", "Write(**/.env.*)"]
+  },
+  "enabledPlugins": {
+    "frontend-design@anthropic-plugin-directory": true,
+    "superpowers@claude-plugins-official": true
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format.js\""
+          }
+        ]
+      }
     ]
   }
 }
